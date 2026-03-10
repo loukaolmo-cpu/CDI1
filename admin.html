@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin CDI - Collège NDM</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fa;
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+      #login {
+        max-width: 400px;
+        margin: 100px auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        text-align: center;
+      }
+      #password {
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+      }
+      #btn-login {
+        margin-top: 1.2rem;
+        padding: 12px 30px;
+        background: #1e40af;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+
+      #content {
+        display: none;
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 1rem 2rem;
+      }
+      h1,
+      h2 {
+        color: #1e40af;
+      }
+      .card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      form {
+        display: grid;
+        gap: 1rem;
+      }
+      label {
+        font-weight: bold;
+      }
+      input,
+      select {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+      }
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .btn-add {
+        background: #16a34a;
+        color: white;
+      }
+      .btn-clear {
+        background: #ef4444;
+        color: white;
+        margin-top: 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+      th,
+      td {
+        border: 1px solid #e0e0e0;
+        padding: 12px;
+        text-align: left;
+      }
+      th {
+        background: #1e40af;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background: #f9fafb;
+      }
+      .delete {
+        color: #ef4444;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .empty {
+        text-align: center;
+        color: #888;
+        padding: 2rem;
+        font-style: italic;
+      }
+      .rendu-today {
+        background: #fef3c7;
+      } /* jaune clair pour aujourd'hui */
+      .rendu-passe {
+        background: #fee2e2;
+        color: #991b1b;
+      } /* rouge clair si dépassé */
+    </style>
+  </head>
+  <body>
+    <div id="login">
+      <h2>Espace Documentaliste</h2>
+      <input type="password" id="password" placeholder="Mot de passe..." />
+      <button id="btn-login">Entrer</button>
+    </div>
+
+    <div id="content">
+      <h1>Gestion Réservations CDI</h1>
+
+      <div class="card">
+        <h2>Ajouter une réservation</h2>
+        <form id="form-add-resa">
+          <label>Élève</label>
+          <input type="text" id="nom" placeholder="ex: Camille" required />
+
+          <label>Classe</label>
+          <input type="text" id="classe" placeholder="ex: 5ᵉ 4" required />
+
+          <label>Titre</label>
+          <input
+            type="text"
+            id="titre"
+            placeholder="ex: Le Seigneur des Anneaux"
+            required
+          />
+
+          <label>Type</label>
+          <select id="type" required>
+            <option value="">-- Choisir --</option>
+            <option>Roman</option>
+            <option>BD / Manga</option>
+            <option>Documentaire</option>
+            <option>Revue</option>
+            <option>Autre</option>
+          </select>
+
+          <label>Date de rendu prévue</label>
+          <input type="date" id="dateRendu" required />
+
+          <button type="submit" class="btn-add">Ajouter</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Réservations actuelles</h2>
+        <button class="btn-clear" onclick="clearAll()">Tout supprimer</button>
+        <table>
+          <thead>
+            <tr>
+              <th>Date demande</th>
+              <th>Élève</th>
+              <th>Classe</th>
+              <th>Titre</th>
+              <th>Type</th>
+              <th>Rendu prévu</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

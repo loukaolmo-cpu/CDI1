@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDI - Collège Notre-Dame des Missions</title>
+  <style>
+    body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; margin:0; background:#f9fafb; color:#333; line-height:1.5; }
+    header { background:#1e3a8a; color:white; text-align:center; padding:2rem 1rem; }
+    nav { background:#3b82f6; padding:0.8rem; text-align:center; }
+    nav a { color:white; margin:0 1.2rem; text-decoration:none; font-weight:600; }
+    nav a:hover { text-decoration:underline; }
+    main { max-width:980px; margin:2rem auto; padding:0 1rem; }
+    .bloc { background:white; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); padding:1.5rem; margin-bottom:2rem; }
+    h2 { color:#1e3a8a; margin-top:0; }
+    table { width:100%; border-collapse:collapse; margin-top:1rem; }
+    th, td { border:1px solid #e2e8f0; padding:10px; text-align:left; }
+    th { background:#eff6ff; color:#1e40af; }
+    .reserve { background:#fefce8; font-style:italic; }
+    footer { text-align:center; padding:1.2rem; background:#1e3a8a; color:white; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CDI du Collège Notre-Dame des Missions</h1>
+  <p>Bienvenue dans ton espace documentation !</p>
+</header>
+
+<nav>
+  <a href="index.html">Accueil</a>
+  <a href="admin.html">Espace documentaliste</a>
+</nav>
+
+<main>
+  <div class="bloc">
+    <h2>Horaires & infos pratiques</h2>
+    <p><strong>Ouverture :</strong> lundi–vendredi 8h–17h (mercredi jusqu'à 12h)</p>
+    <p><strong>Règles :</strong> carte collège obligatoire • silence • sacs sur les étagères • max 3 documents</p>
+    <p><small>Pour réserver un livre, demande directement à la documentaliste.</small></p>
+  </div>
+
+  <div class="bloc">
+    <h2>Documents réservés en ce moment</h2>
+    <p>Ces titres sont en attente (visible par tous les collégiens).</p>
+    <table id="table-publique">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Type</th>
+          <th>Depuis le</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="4" style="text-align:center;">Chargement...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  Collège Notre-Dame des Missions – Charenton-le-Pont © 2026 – CDI
+</footer>
+
+<script src="script.js"></script>
+<script>
+// Affichage public simple
+window.addEventListener('load', () => {
+  const resas = JSON.parse(localStorage.getItem('resasCDI') || '[]');
+  const tbody = document.querySelector('#table-publique tbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = '';
+  if (resas.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Aucune réservation pour le moment</td></tr>';
+    return;
+  }
+
+  resas.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.titre || '?'}</td>
+      <td>${r.type || '-'}</td>
+      <td>${r.date ? r.date.split(',')[0] : '-'}</td>
+      <td class="reserve">Réservé</td>
+    `;
+    tbody.appendChild(tr);
+  });
+});
+</script>
+
+</body>
+</html>

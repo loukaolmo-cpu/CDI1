@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver un document - CDI Collège NDM</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; background:#f9fafb; margin:0; }
+    header, nav, footer { /* mêmes styles que index */ }
+    main { max-width:620px; margin:3rem auto; background:white; padding:2rem; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+    h1 { color:#1e3a8a; text-align:center; }
+    label { display:block; margin:1.2rem 0 0.4rem; font-weight:600; }
+    input, select { width:100%; padding:0.8rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box; }
+    button { margin-top:1.8rem; padding:0.9rem 2rem; background:#15803d; color:white; border:none; border-radius:6px; font-size:1.1rem; cursor:pointer; }
+    button:hover { background:#166534; }
+    #message { margin-top:1.5rem; padding:1rem; background:#dcfce7; color:#166534; border-radius:6px; text-align:center; display:none; }
+  </style>
+</head>
+<body>
+
+<header><!-- copie header de index.html --></header>
+<nav><!-- copie nav de index.html --></nav>
+
+<main>
+  <h1>Réserver un document</h1>
+  <form id="form-resa">
+    <label for="nom">Ton nom / prénom</label>
+    <input type="text" id="nom" required placeholder="ex: Camille D.">
+
+    <label for="classe">Ta classe</label>
+    <input type="text" id="classe" required placeholder="ex: 5ème 3">
+
+    <label for="titre">Titre du livre / BD / manga</label>
+    <input type="text" id="titre" required>
+
+    <label for="type">Type de document</label>
+    <select id="type" required>
+      <option value="">Choisis...</option>
+      <option>Roman</option>
+      <option>BD / Manga</option>
+      <option>Documentaire</option>
+      <option>Revue / Périodique</option>
+      <option>Autre</option>
+    </select>
+
+    <button type="submit">Envoyer la réservation</button>
+  </form>
+
+  <div id="message">Réservation envoyée ! La documentaliste s'en occupe.</div>
+</main>
+
+<footer><!-- copie footer --></footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
